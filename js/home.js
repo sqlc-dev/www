@@ -170,7 +170,10 @@ func (q *Queries) UpdateBio(ctx context.Context, arg UpdateBioParams) error {
     const n = ev.target.dataset.n;
     panes.querySelectorAll("[data-n]").forEach((s) => s.classList.toggle("on", !!n && s.dataset.n === n));
   });
-  panes.addEventListener("pointerleave", () => panes.querySelectorAll(".on").forEach((s) => s.classList.remove("on")));
+  panes.addEventListener("pointerleave", (ev) => {
+    // A finger "leaves" when it lifts; keep the highlight until the next tap.
+    if (ev.pointerType === "mouse") panes.querySelectorAll(".on").forEach((s) => s.classList.remove("on"));
+  });
 
   document.querySelectorAll(".cmd button").forEach((b) => b.addEventListener("click", async () => {
     try {
