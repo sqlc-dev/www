@@ -1,144 +1,178 @@
 ---
 layout: base
 ---
-<div class="relative bg-gray-50 overflow-hidden">
-  <div class="relative pt-6 pb-12 sm:pb-16 md:pb-20 lg:pb-28 xl:pb-32">
-    <main class="mt-10 mx-auto max-w-screen-xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 xl:mt-28">
-      <div class="text-center">
-        <h2 class="text-4xl tracking-tight leading-10 font-extrabold text-gray-900 sm:text-5xl sm:leading-none md:text-6xl">
-          Compile SQL to type-safe code;</br>
-          catch failures before they happen.
-        </h2>
-        <div class="prose prose-lg mt-3 max-w-md mx-auto text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-        </div>
-        <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
-          <div class="rounded-md shadow">
-            <a href="https://docs.sqlc.dev/en/latest/" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo transition duration-150 ease-in-out md:py-4 md:text-lg md:px-10">
-              Get started
-            </a>
-          </div>
+<section class="cyan hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Compile SQL to type-safe code</h1>
+      <div>
+        <p>Write queries in SQL. Run sqlc. Call the generated code from your application. No boilerplate to write, and mistakes in a query surface before you ship it.</p>
+        <div class="acts">
+          <a class="btn" href="https://docs.sqlc.dev/en/latest/">Get started</a>
+          <a class="btn line" href="https://play.sqlc.dev">Open the playground</a>
         </div>
       </div>
-    </main>
-  </div>
-</div>
-<div class="relative md:flex px-8 py-16 bg-white overflow-hidden justify-center">
-  <div class="relative px-8 py-6">
-    <div class="text-lg max-w-prose mx-auto mb-6">
-      <h1 class="mt-2 mb-8 text-3xl text-center leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10">How it works</h1>
-      <p class="text-xl text-gray-500 leading-8">
-        sqlc generates fully type-safe idiomatic code from SQL.
-      </p>
     </div>
-    <div class="prose prose-lg text-gray-500 mx-auto">
-      <ol>
-        <li>You write SQL queries</li>
-        <li>You run sqlc to generate code that presents type-safe interfaces to those queries</li>
-        <li>You write application code calling the methods sqlc generated.</li>
-      </ol>
-      <p>
-        Seriously, it's that easy. You don't have to write any boilerplate SQL querying code ever again. See the current list of <a href="https://docs.sqlc.dev/en/stable/reference/language-support.html">supported programming languages and databases</a>.
-      </p>
-    </div>
+    <!-- SQL runs through the q and pours into the section below; Go comes out of the c. -->
+    <svg class="word" viewBox="0 0 1738 762" aria-hidden="true">
+      {% include letters.html %}
+      <path id="pipe-q" d="M769 635A190 190 0 1 1 892 457V900" fill="none"/>
+      <path id="pipe-c" d="M1682 559A190 190 0 1 1 1682 355" fill="none"/>
+      <text dy=".33em"><textPath href="#pipe-q" startOffset="0">SELECT id, name, bio FROM authors WHERE id = $1; INSERT INTO books VALUES ($1, $2, $3) RETURNING *; UPDATE authors SET bio = $1; </textPath></text>
+      <text dy=".33em"><textPath href="#pipe-c" startOffset="0">GetAuthor(ctx, id) (Author, error)   CreateBook(ctx, arg) (Book, error)   UpdateBio(ctx, arg) error   </textPath></text>
+    </svg>
   </div>
-</div>
-<div class="bg-gray-50">
-  <div class="max-w-screen-xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
-    <h2 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10">
-      Ready to try it out?
-      <br>
-      <span class="text-indigo-600">Download the latest release now.</span>
-    </h2>
-    <div class="mt-8 flex lg:flex-shrink-0 lg:mt-0">
-      <div class="ml-3 inline-flex rounded-md shadow">
-        <a href="https://downloads.sqlc.dev/sqlc_1.32.0_linux_amd64.zip" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-indigo-600 bg-white hover:text-indigo-500 focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">
-          Linux
-        </a>
-      </div>
-      <div class="ml-3 inline-flex rounded-md shadow">
-        <a href="https://downloads.sqlc.dev/sqlc_1.32.0_darwin_amd64.zip" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-indigo-600 bg-white hover:text-indigo-500 focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">
-          macOS (AMD64)
-        </a>
-      </div>
-      <div class="ml-3 inline-flex rounded-md shadow">
-        <a href="https://downloads.sqlc.dev/sqlc_1.32.0_darwin_arm64.zip" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-indigo-600 bg-white hover:text-indigo-500 focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">
-          macOS (ARM64)
-        </a>
-      </div>
-      <div class="ml-3 inline-flex rounded-md shadow">
-        <a href="https://downloads.sqlc.dev/sqlc_1.32.0_windows_amd64.zip" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-indigo-600 bg-white hover:text-indigo-500 focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">
-          Windows
-        </a>
-      </div>
+</section>
+
+<section class="ink band demo" id="demo">
+  <div class="wrap">
+    <div class="lead">
+      <h2>You write the SQL. sqlc writes the rest.</h2>
+      <p>Point at or tap a name to follow it from the schema, through the query, into the generated Go. Then break the query and see what sqlc says.</p>
     </div>
-  </div>
-</div>
-<div class="bg-white">
-  <div class="max-w-screen-xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
-    <p class="text-center text-base leading-6 font-semibold uppercase text-gray-600 tracking-wider">
-      Used by these lovely companies
-    </p>
-    <div class="mt-6 grid grid-cols-2 gap-0.5 md:grid-cols-3 lg:mt-8">
-      <div class="col-span-1 flex justify-center py-8 px-8 bg-gray-50">
-        <a class="flex" rel="noopener" href="https://buf.build">
-          <img class="self-center logo" src="/sponsors/buf.png" alt="Coder">
-        </a>
+    <div class="tabs" id="tabs" hidden></div>
+    <div class="panes">
+      <div class="pane">
+        <h3>query.sql</h3>
+        <pre id="sql" tabindex="0">-- name: GetAuthor :one
+SELECT id, name, bio
+FROM authors
+WHERE id = $1;</pre>
+        <h3 class="schema">schema.sql</h3>
+        <pre id="schema" tabindex="0">CREATE TABLE authors (
+  id   BIGSERIAL PRIMARY KEY,
+  name text      NOT NULL,
+  bio  text
+);
+
+CREATE TABLE books (
+  id        BIGSERIAL PRIMARY KEY,
+  author_id bigint    NOT NULL
+            REFERENCES authors (id),
+  title     text      NOT NULL,
+  published date
+);</pre>
       </div>
-      <div class="col-span-1 flex justify-center py-8 px-8 bg-gray-50">
-        <a class="flex" rel="noopener" href="https://cerbos.dev">
-          <img class="self-center logo" src="/sponsors/cerbos.png" alt="Cerbos">
-        </a>
-      </div>
-      <div class="col-span-1 flex justify-center py-8 px-8 bg-gray-50">
-        <a class="flex" rel="noopener" href="https://coder.com">
-          <img class="self-center logo" src="/sponsors/coder.png" alt="Coder">
-        </a>
-      </div>
-      <div class="col-span-1 flex justify-center py-8 px-8 bg-gray-50">
-        <a class="flex" rel="noopener" href="https://ngrok.com">
-          <img class="self-center logo" src="/sponsors/ngrok.png" alt="ngrok">
-        </a>
-      </div>
-      <div class="col-span-1 flex justify-center py-8 px-8 bg-gray-50">
-        <a class="flex" rel="noopener" href="https://www.scaleway.com">
-          <img class="self-center logo" src="/sponsors/scaleway.png" alt="Scaleway">
-        </a>
+      <div class="pane">
+        <h3 id="out">Generated Go</h3>
+        <pre id="go" tabindex="0" aria-live="polite">type Author struct {
+	ID   int64
+	Name string
+	Bio  pgtype.Text
+}
+
+func (q *Queries) GetAuthor(ctx context.Context, id int64) (Author, error) {
+	row := q.db.QueryRow(ctx, getAuthor, id)
+	var i Author
+	err := row.Scan(&i.ID, &i.Name, &i.Bio)
+	return i, err
+}</pre>
       </div>
     </div>
   </div>
-</div>
-<div class="relative bg-gray-50 pt-16 pb-20 px-4 sm:px-6 lg:pt-24 lg:pb-28 lg:px-8">
-  <div class="relative max-w-7xl mx-auto">
-    <div class="text-center">
-      <h2 class="text-3xl leading-9 tracking-tight font-extrabold text-gray-900 sm:text-4xl sm:leading-10">
-        From the blog
-      </h2>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="lead">
+      <h2>Catch failures before they happen</h2>
+      <p>sqlc checks every query against your schema when it generates code. Two more commands belong in your CI pipeline.</p>
     </div>
-    <div class="mt-12 grid gap-5 max-w-lg mx-auto lg:grid-cols-3 lg:max-w-none">
-      {% for post in site.posts limit:3 %}
-      <div class="flex flex-col rounded-lg shadow-lg overflow-hidden">
-        <div class="flex-1 bg-white p-6 flex flex-col justify-between">
-          <div class="flex-1">
-            {% unless post.tags == empty %}
-            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium leading-5 bg-indigo-100 text-indigo-800">
-              {{ post.tags[0] }}
-            </span>
-            {% endunless %}
-            <a href="{{ post.url }}" class="block">
-              <h3 class="mt-2 text-xl leading-7 font-semibold text-gray-900">
-                {{ post.title }}
-              </h3>
-              <p class="text-sm leading-6 text-indigo-600 font-medium tracking-wide">
-                {{ post.date | date: "%B %-d, %Y" }}
-              </p>
-              <p class="mt-3 text-base leading-6 text-gray-500">
-                {{ post.excerpt }}
-              </p>
-            </a>
-          </div>
-        </div>
+    <div class="fails">
+      <div class="fail">
+        <h3>Lint queries with your own rules</h3>
+        <p><a href="https://docs.sqlc.dev/en/latest/howto/vet.html">sqlc vet</a> runs each query through rules you write as short expressions. With a database connected, rules can read the query plan too.</p>
+        <pre tabindex="0"><span class="cm">rules:
+  - name: no-delete-all
+    message: "DELETE without a WHERE clause"
+    rule: |
+      query.sql.contains("DELETE") &&
+        !query.sql.contains("WHERE")</span>
+
+$ sqlc vet
+<span class="er">query.sql: DeleteAuthors: no-delete-all: DELETE without a WHERE clause</span></pre>
       </div>
-      {% endfor %}
+      <div class="fail">
+        <h3>Spot generated code that is out of date</h3>
+        <p><a href="https://docs.sqlc.dev/en/latest/howto/ci-cd.html">sqlc diff</a> compares the code in your repository with what your queries produce now, and exits with an error if they differ.</p>
+        <pre tabindex="0">$ sqlc diff
+<span class="cm">--- a/db/query.sql.go
++++ b/db/query.sql.go</span>
+<span class="er">-func (q *Queries) DeleteAuthors(ctx context.Context) error {
+-	_, err := q.db.Exec(ctx, deleteAuthors)</span>
+<span class="kw">+func (q *Queries) DeleteAuthor(ctx context.Context, id int64) error {
++	_, err := q.db.Exec(ctx, deleteAuthor, id)</span>
+ 	return err
+ }</pre>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<section class="cyan band">
+  <div class="wrap support">
+    <div>
+      <h2>Seven databases, and any language with a plugin</h2>
+      <p>Go is built in. Kotlin, Python and TypeScript have official plugins, and the community maintains more for C#, F#, Java, PHP, Ruby, Rust and Zig.</p>
+      <div class="acts"><a class="btn" href="https://docs.sqlc.dev/en/latest/reference/language-support.html">See language support</a></div>
+    </div>
+    <table class="matrix">
+      <thead><tr><th><span aria-label="Database"></span></th><th scope="col">Go</th><th scope="col">Kotlin</th><th scope="col">Python</th><th scope="col">TypeScript</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PostgreSQL</th><td class="s">Stable</td><td class="b">Beta</td><td class="b">Beta</td><td class="b">Beta</td></tr>
+        <tr><th scope="row">MySQL</th><td class="s">Stable</td><td class="b">Beta</td><td class="b">Beta</td><td class="b">Beta</td></tr>
+        <tr><th scope="row">SQLite</th><td class="b">Beta</td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td></tr>
+        <tr><th scope="row">ClickHouse</th><td class="b">Beta</td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td></tr>
+        <tr><th scope="row">DuckDB</th><td class="b">Beta</td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td></tr>
+        <tr><th scope="row">Spanner</th><td class="b">Beta</td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td></tr>
+        <tr><th scope="row">SQL Server</th><td class="b">Beta</td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td><td class="n"><span aria-label="Not supported">–</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <div class="lead">
+      <h2>Install one binary</h2>
+      <p>sqlc is a single binary with zero dependencies.</p>
+    </div>
+    <div class="install">
+      <div class="cmd"><div><span>macOS</span><code tabindex="0">brew install sqlc</code></div><button type="button" aria-label="Copy the macOS command">Copy</button></div>
+      <div class="cmd"><div><span>Ubuntu</span><code tabindex="0">sudo snap install sqlc</code></div><button type="button" aria-label="Copy the Ubuntu command">Copy</button></div>
+      <div class="cmd"><div><span>Go</span><code tabindex="0">go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest</code></div><button type="button" aria-label="Copy the Go command">Copy</button></div>
+      <div class="cmd"><div><span>Docker</span><code tabindex="0">docker pull sqlc/sqlc</code></div><button type="button" aria-label="Copy the Docker command">Copy</button></div>
+    </div>
+    <div class="dl">
+      <b>Or download the latest release</b>
+      <a class="btn line" href="https://downloads.sqlc.dev/sqlc_1.32.0_linux_amd64.zip">Linux</a>
+      <a class="btn line" href="https://downloads.sqlc.dev/sqlc_1.32.0_darwin_amd64.zip">macOS (AMD64)</a>
+      <a class="btn line" href="https://downloads.sqlc.dev/sqlc_1.32.0_darwin_arm64.zip">macOS (ARM64)</a>
+      <a class="btn line" href="https://downloads.sqlc.dev/sqlc_1.32.0_windows_amd64.zip">Windows</a>
+    </div>
+  </div>
+</section>
+
+<section class="ink band">
+  <div class="wrap">
+    <h2>Used by these lovely companies</h2>
+    <div class="logos">
+      <a rel="noopener" href="https://buf.build"><img src="/sponsors/buf.png" alt="Buf"></a>
+      <a rel="noopener" href="https://cerbos.dev"><img src="/sponsors/cerbos.png" alt="Cerbos"></a>
+      <a rel="noopener" href="https://coder.com"><img src="/sponsors/coder.png" alt="Coder"></a>
+      <a rel="noopener" href="https://ngrok.com"><img src="/sponsors/ngrok.png" alt="ngrok"></a>
+      <a rel="noopener" href="https://www.scaleway.com"><img src="/sponsors/scaleway.png" alt="Scaleway"></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="lead">
+      <h2>From the blog</h2>
+      <p><a href="/posts/">All posts</a></p>
+    </div>
+    {% include posts.html limit=3 %}
+  </div>
+</section>
+<script src="/js/home.js"></script>
